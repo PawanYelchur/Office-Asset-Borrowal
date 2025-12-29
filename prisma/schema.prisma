@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employees {
+    id  Int @id @default(autoincrement())
+    emp_id  int @unique
+    emp_name String 
+    email String
+    role String
+    created_at datetime @default(now())
+    updated_at datedtime @updatedAt
+    granted_by Int
+    password String
+    isWorking Boolean @default(true)
+}
+
+model Request {
+    req_id  Int @id @default(autoincrement())
+    emp_id  int @unique
+    emp_name String 
+    email String
+    role String
+    created_at datetime @default(now())
+    updated_at datedtime @updatedAt
+    granted_by Int
+    password String
+    isWorking Boolean @default(true)
+}
