@@ -1,4 +1,4 @@
-import { IsArray, IsDate, IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsArray, IsDateString, IsNotEmpty, IsNumber, IsString } from "class-validator";
 export class RequestDto{
 
     @IsString()
@@ -12,8 +12,8 @@ export class RequestDto{
     @IsNumber({},{each:true})
     Asset_quantity:number[];
 
-    
-    @IsDate()
+
+   @IsDateString()
     @IsNotEmpty()
     dateOfReturn:Date;
 }

@@ -32,7 +32,7 @@ export class RequestController {
 
   @Get('particularRequest')//to view a request in detail.
     getParticularRequestDetails( @Query('request_id') request_id: string){
-      return this.requestService.getRequestDetails(request_id);
+      return this.requestService.getRequestDetails(Number(request_id));
   } 
 
 

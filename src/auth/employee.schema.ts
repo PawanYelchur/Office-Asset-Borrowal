@@ -15,7 +15,7 @@ export const EmployeeSchema = pgTable(
     role: roleEnum('role').default('employee').notNull(),
     created_at: timestamp('created_at').defaultNow().notNull(),
     updated_at: timestamp('updated_at').defaultNow().notNull(),
-    granted_by: text('granted_by'),
+    granted_by: text('granted_by').default(""),
     is_working: boolean('is_working').default(true),
   },
   (table) => ({

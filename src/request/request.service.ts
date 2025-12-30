@@ -40,6 +40,11 @@ export class RequestService {
 
     async createRequest(reqdetails: RequestDto) {
         const { requester_id, dateOfReturn, Asset_names, Asset_quantity } = reqdetails;
+        const date = new Date(dateOfReturn);
+
+        if (isNaN(date.getTime())) {
+          throw new BadRequestException('Invalid dateOfReturn');
+        }
 
         if (Asset_names.length !== Asset_quantity.length) {
           throw new BadRequestException('Asset names and quantity length mismatch');
@@ -53,8 +58,8 @@ export class RequestService {
           const [req] = await tx
             .insert(schema.RequestSchema)
             .values({
-              requester_id,
-              dateOfReturn,
+              requester_id:requester_id,
+              dateOfReturn: date,
             })
             .returning({ Rid: schema.RequestSchema.Rid });
 
@@ -64,7 +69,6 @@ export class RequestService {
               asset_type: Asset_names[i],
               quantity: Asset_quantity[i],
               item_condition: '',
-              approved_by: '',
               request_status: 'requested',
             });
           }
@@ -137,7 +141,7 @@ export class RequestService {
     
   }
 
-  async getRequestDetails( request_id: string){
+  async getRequestDetails( request_id: number){
      const [rows]=await this.db.
         select({
         requestId: schema.RequestSchema.Rid,
