@@ -10,15 +10,25 @@ export class AssetsService {
     @Inject('DrizzleDb') private db: NodePgDatabase<any>,
   ) {}
 
-    async getAllAssetTypes() {
+    async getAllAssetTypes(req) {
+
+        if(req.role==='employee'){
+            throw new BadRequestException('Access Denied');
+        }
         return await this.db.select().from(schema.assetTypeSchema);
     }
 
-    async getAllAssetPolicies() {
+    async getAllAssetPolicies(req) {
+        if(req.role==='employee'){
+            throw new BadRequestException('Access Denied');
+        }
         return await this.db.select().from(schema.PolicySchema);
     }
 
-    async createAssetType(dto: AssetTypeDto) {
+    async createAssetType(req, dto: AssetTypeDto) {
+        if(req.role==='employee'){
+            throw new BadRequestException('Access Denied');
+        }
         const { assetType, quantity, policyDetails } = dto;
 
         // Check if asset type already exists

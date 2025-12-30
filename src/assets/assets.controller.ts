@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Req } from '@nestjs/common';
 import { AssetsService } from './assets.service';
 import { AssetTypeDto } from './dto/assetType.dto';
 import { assetInventoryDto } from './dto/assetInventory.dto';
@@ -8,18 +8,18 @@ export class AssetsController {
   constructor(private readonly assetsService: AssetsService) {}
 
   @Get('assettypes')//view all types of assets
-  getAssetTypes() {
-    return this.assetsService.getAllAssetTypes();
+  getAssetTypes(@Req() req) {
+    return this.assetsService.getAllAssetTypes(req.user);
   }
 
   @Get('policies')//view all policies for the assets
-  getAssetPolicies() {
-    return this.assetsService.getAllAssetPolicies();
+  getAssetPolicies(@Req() req) {
+    return this.assetsService.getAllAssetPolicies(req.user);
   }
 
   @Post('createAssetType')
-  createAssetType(@Body() assetTypeDetails: AssetTypeDto){
-    return this.assetsService.createAssetType(assetTypeDetails);
+  createAssetType(@Req() req ,@Body() assetTypeDetails: AssetTypeDto){
+    return this.assetsService.createAssetType(req.user,assetTypeDetails);
   }
 
   // @Post('addAssetsToInventory')
@@ -27,3 +27,4 @@ export class AssetsController {
   //   return this.assetsService.addAssetsToInventory(assetdetails);
   // }
 }
+
