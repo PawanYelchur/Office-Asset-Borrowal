@@ -22,8 +22,8 @@ export class AssetsController {
     return this.assetsService.createAssetType(assetTypeDetails);
   }
 
-  @Post('addAssetsToInventory')
-  addAssetsToInventory(@Body() assetdetails:assetInventoryDto){ 
-    return this.assetsService.addAssetsToInventory(assetdetails);
-  }
+  // @Post('addAssetsToInventory')
+  // addAssetsToInventory(@Body() assetdetails:assetInventoryDto){ 
+  //   return this.assetsService.addAssetsToInventory(assetdetails);
+  // }
 }
